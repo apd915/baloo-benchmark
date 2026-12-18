@@ -2,6 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+unset VIRTUAL_ENV
 
 echo "=== Baloo Benchmark Setup ==="
 echo "Workspace: $ROOT_DIR"
@@ -24,19 +25,18 @@ if [ ! -e "$ROOT_DIR/baloo-gym/pyproject.toml" ] || [ ! -e "$ROOT_DIR/baloo-mujo
 fi
 
 echo "[2/4] Creating Python environment in baloo-gym/.venv via uv..."
-cd "$ROOT_DIR/baloo-gym"
-uv sync
+uv venv "$ROOT_DIR/baloo-gym/.venv" --clear
 
 # Activate unified venv so baloo-mujoco-sim/install.sh (--active) targets it
 # shellcheck source=/dev/null
 source "$ROOT_DIR/baloo-gym/.venv/bin/activate"
 
-echo "[3/4] Building Ruckig + MuJoCo C++ plugins and regenerating local XML..."
+echo "[3/4] Syncing dependencies, building Ruckig + MuJoCo C++ plugins, and regenerating XML..."
 cd "$ROOT_DIR/baloo-mujoco-sim"
 bash install.sh
 
 echo "[4/4] Verifying editable installs..."
-uv pip install --no-deps -e "$ROOT_DIR/baloo-gym" -e "$ROOT_DIR/baloo-mujoco-sim"
+uv pip install --active --no-deps -e "$ROOT_DIR/baloo-gym" -e "$ROOT_DIR/baloo-mujoco-sim"
 
 echo ""
 echo "Setup complete! Activate the environment with:"
