@@ -1,0 +1,8 @@
+[submodule "baloo-gym"]
+	path = baloo-gym
+	url = https://github.com/apd915/baloo-gym.git
+	branch = unified-benchmarks
+[submodule "baloo-mujoco-sim"]
+	path = baloo-mujoco-sim
+	url = https://github.com/apd915/baloo-mujoco-sim.git
+	branch = unified-benchmarks

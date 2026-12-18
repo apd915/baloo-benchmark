@@ -1,0 +1,13 @@
+# Local generated outputs and logs
+evaluation_results/
+*.log
+__pycache__/
+*.py[cod]
+.vscode/
+~*/
+
+# Local virtualenvs (created by setup.sh)
+.venv/
+
+# Unrelated local directories
+controlbook_public/
