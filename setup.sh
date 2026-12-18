@@ -36,7 +36,8 @@ cd "$ROOT_DIR/baloo-mujoco-sim"
 bash install.sh
 
 echo "[4/4] Verifying editable installs..."
-uv pip install --active --no-deps -e "$ROOT_DIR/baloo-gym" -e "$ROOT_DIR/baloo-mujoco-sim"
+uv pip install --python "$ROOT_DIR/baloo-gym/.venv/bin/python" --no-deps -e "$ROOT_DIR/baloo-gym" -e "$ROOT_DIR/baloo-mujoco-sim"
+"$ROOT_DIR/baloo-gym/.venv/bin/python" -c "import baloo_gym, baloo_mujoco_sim; print('baloo_gym:', baloo_gym.__file__); print('baloo_mujoco_sim:', baloo_mujoco_sim.__file__)"
 
 echo ""
 echo "Setup complete! Activate the environment with:"
